@@ -217,9 +217,9 @@
       <div class="meta"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">VS Code API</span></div>
     </a>
     <div class="card project">
-      <h3><a href="https://lother.dev/">lother.dev</a>：Web 伺服器安全實驗場</h3>
-      <p>個人網域，用來測試 Nginx 新功能與 TLS／安全標頭設定：HTTP/2、HTTP/3（QUIC）、HSTS，以及用 hash 白名單取代 unsafe-inline 的嚴格 CSP。評分可以直接查：<a href="https://www.ssllabs.com/ssltest/analyze.html?d=lother.dev">SSL Labs</a>・<a href="https://securityheaders.com/?q=lother.dev&amp;followRedirects=on">Security Headers</a>。</p>
-      <div class="meta"><span class="tag">Nginx</span><span class="tag">TLS</span><span class="tag">HTTP/3</span><span class="tag">CSP</span></div>
+      <h3><a href="https://github.com/Lother/lother-dev-infra">lother-dev-infra</a>：<a href="https://lother.dev/">lother.dev</a> 實際上線的伺服器設定</h3>
+      <p>單台 Linode 主機上的完整維運設定：從原始碼編譯並驗證簽章的 Nginx（HTTP/3、後量子 TLS 金鑰交換、hash 白名單的嚴格 CSP）；寫在 DOCKER-USER chain、連 UDP 443 一起擋的 fail2ban，加上偵測 fail2ban 靜默停擺並自動重啟的 watchdog 與每日報告；Let's Encrypt 走 Cloudflare DNS-01。封鎖規則附範例 log 測試，CI 每次 push 都驗證。評分：<a href="https://www.ssllabs.com/ssltest/analyze.html?d=lother.dev">SSL Labs</a>・<a href="https://securityheaders.com/?q=lother.dev&amp;followRedirects=on">Security Headers</a>。</p>
+      <div class="meta"><span class="tag">Nginx</span><span class="tag">fail2ban</span><span class="tag">Docker</span><span class="tag">systemd</span><span class="tag">TLS</span></div>
     </div>
     <a class="card project" href="https://github.com/Lother/release-pipeline">
       <h3>release-pipeline：多 repo 發版與同步管線</h3>
